@@ -1,0 +1,9 @@
+{
+  "schema": "kitforge.source_tree_hash.v1",
+  "slug": "gitea",
+  "repo": "https://github.com/go-gitea/gitea.git",
+  "ref": "v28.4.0",
+  "commit": "0b5dfdeeeaadf6350314246c5936b53cce38170c",
+  "tree_listing_sha256": "e9ec241aa9f0dce9afcb6de6d8c3532c4aa71540c90500111c7832b99cf007b8",
+  "file_count": 6376
+}

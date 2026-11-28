@@ -1,0 +1,71 @@
+{
+  "apt_refresh": [
+    {
+      "min_version": "2.6.1-2ubuntu0.7",
+      "package": "libexpat1",
+      "reason": "UBUNTU-CVE-2026-113351: libexpat1 2.6.1-2ubuntu0.6 -> 2.6.1-2ubuntu0.7; chain 1251's image was built before the fix, so its kit re-vendors"
+    },
+    {
+      "min_version": "1.20.1-6ubuntu2.12",
+      "package": "libgssapi-krb5-2",
+      "reason": "UBUNTU-CVE-2026-112314: libgssapi-krb5-2 1.20.1-6ubuntu2.10 -> 1.20.1-6ubuntu2.12; chain 1251's image was built before the fix, so its kit re-vendors"
+    }
+  ],
+  "binaries_from_source": [
+    {
+      "build_tags": "bindata sqlite sqlite_unlock_notify",
+      "ldflags": "-X 'main.Version=@VERSION_BARE@' -X 'main.Tags=bindata sqlite sqlite_unlock_notify'",
+      "main_pkg": ".",
+      "name": "gitea",
+      "note": "make build runs the frontend (node) + backend; or `TAGS='...' make backend` for binary-only after assets baked.",
+      "out": "/usr/local/bin/gitea"
+    }
+  ],
+  "build_method": "source-rebuild-go",
+  "chain_id": 1251,
+  "dep_bumps": [],
+  "expected_residuals": [],
+  "images": [
+    {
+      "digest": "sha256:4fa7c968ba93f1635670522dbb01a2c78150443e1385746924566079f36570ea",
+      "ref": "golang:1.27.4-bookworm",
+      "role": "builder"
+    },
+    {
+      "digest": "sha256:4fa7c968ba93f1635670522dbb01a2c78150443e1385746924566079f36570ea",
+      "ref": "golang:1.27.4-bookworm",
+      "role": "offline_builder"
+    }
+  ],
+  "mod_replaces": [
+    {
+      "new": "github.com/couchbase/goutils",
+      "old": "github.com/couchbase/goutils",
+      "version": "v0.1.2",
+      "why": "gitea links couchbase/goutils logging + scramsha through its couchbase session provider (modules/session/virtual.go -> gitea.com/go-chi/session/couchbase -> github.com/couchbase/go-couchbase v0.1.1). goutils v0.2.0+ is Couchbase BSL 1.1, whose Additional Use Grant (ii) bars linking it into anything distributed for a fee or on a commercial basis; v0.1.2 is Apache-2.0 and its logging/ and scramsha/ code is identical to v0.3.0's (the only changes are licence headers). Applied in the hand kit's Dockerfile.vendor; recorded here for the toolchain lock. Measured 2026-10-13: gitea v28.1.0 builds with it, the binary's buildinfo shows goutils v0.3.0 => v0.1.2, OSV lists no advisories for either."
+    }
+  ],
+  "runtime_packages": [
+    "git",
+    "git-lfs",
+    "sqlite3",
+    "ca-certificates",
+    "openssh-client",
+    "gnupg2",
+    "tzdata"
+  ],
+  "schema": "kitforge.toolchain_lock.v1",
+  "slug": "gitea",
+  "source": {
+    "builder_image": "golang:1.27.4-bookworm",
+    "commit": "0b5dfdeeeaadf6350314246c5936b53cce38170c",
+    "commit_epoch": 1794767976,
+    "module": "gitea.dev",
+    "ref": "v28.4.0",
+    "repo": "https://github.com/go-gitea/gitea.git",
+    "source_date_epoch": 1795576349,
+    "source_date_epoch_basis": "release-cut",
+    "source_date_epoch_provenance": "the time release v28.4.0-CE-ubuntu24.04-r1 was cut (2026-11-25T03:12:29Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 0b5dfdeeeaad, dated 2026-11-15T18:39:36Z (source.commit_epoch)."
+  },
+  "version": "v28.4.0"
+}

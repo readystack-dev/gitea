@@ -1,0 +1,6 @@
+image_manifest_digest=sha256:4c3fe7823356b4b7ddde82b00097db482eee12662a31e0b5b125817f588f1522
+config_digest=sha256:8fa44989c3e9c73d54fb6f44df918837737272b29d81a479ea0163308d9fb2a7
+tag=readystack/gitea:v28.4.0-CE-ubuntu24.04-r1
+probe_port=3000
+probe_path=/api/healthz
+probe_timeout=180

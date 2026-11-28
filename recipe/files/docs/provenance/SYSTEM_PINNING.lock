@@ -1,0 +1,7 @@
+git
+git-lfs
+sqlite3
+ca-certificates
+openssh-client
+gnupg2
+tzdata
