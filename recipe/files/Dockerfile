@@ -27,7 +27,7 @@ RUN go build -trimpath -tags "bindata timetzdata sqlite sqlite_unlock_notify" \
       -ldflags "-s -w -X main.Version=28.4.0 -X 'main.Tags=bindata timetzdata sqlite sqlite_unlock_notify'" \
       -o gitea . && ./gitea --version
 
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2
 ENV DEBIAN_FRONTEND=noninteractive
 # Offline apt: dpkg-install the vendored closure (CVE upgrades + gitea runtime pkgs:
 # git sqlite3 ca-certificates openssh-client gnupg2 tzdata curl). --skip-same-version passes + configure-a; fails unless every vendored deb is ii at its version (L-A106).
@@ -57,7 +57,7 @@ LABEL org.opencontainers.image.licenses="MIT"
 LABEL org.opencontainers.image.title="Gitea"
 LABEL org.opencontainers.image.description="Gitea provides a complete, self-contained Git service that eliminates complex infrastructure requirements. Users gain immediate access to web and SSH repositories without managing external databases or orchestration tools."
 LABEL org.opencontainers.image.source="https://github.com/readystack-dev/gitea"
-LABEL org.opencontainers.image.version="v28.4.0-CE-ubuntu24.04-r1"
+LABEL org.opencontainers.image.version="v28.4.0-CE-ubuntu24.04-r2"
 LABEL org.opencontainers.image.revision="0b5dfdeeeaadf6350314246c5936b53cce38170c"
 LABEL readystack.upstream.source="https://github.com/go-gitea/gitea.git"
 LABEL org.opencontainers.image.url="https://readystack.dev/products/gitea"

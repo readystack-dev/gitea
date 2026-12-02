@@ -6,7 +6,7 @@
 # =====================================================================
 # ubuntu:24.04 by the lock's index digest, the same image Dockerfile.offline.pinned builds on (until 2026-11-02 this
 # file named the tag alone; the fetch checker read only the vendor and offline Dockerfiles, 2026-11-02).
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get upgrade -y && apt-get dist-upgrade -y && \
     apt-get install -y --no-install-recommends git sqlite3 ca-certificates openssh-client gnupg2 tzdata curl && \
