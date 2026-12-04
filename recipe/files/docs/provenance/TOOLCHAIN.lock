@@ -22,7 +22,7 @@
     }
   ],
   "build_method": "source-rebuild-go",
-  "chain_id": 1361,
+  "chain_id": 1474,
   "dep_bumps": [],
   "expected_residuals": [],
   "images": [
@@ -63,9 +63,9 @@
     "module": "gitea.dev",
     "ref": "v28.4.0",
     "repo": "https://github.com/go-gitea/gitea.git",
-    "source_date_epoch": 1796190695,
+    "source_date_epoch": 1796396743,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v28.4.0-CE-ubuntu24.04-r2 was cut (2026-12-02T05:51:35Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 0b5dfdeeeaad, dated 2026-11-15T18:39:36Z (source.commit_epoch)."
+    "source_date_epoch_provenance": "the time release v28.4.0-CE-ubuntu24.04-r3 was cut (2026-12-04T15:05:43Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 0b5dfdeeeaad, dated 2026-11-15T18:39:36Z (source.commit_epoch)."
   },
   "version": "v28.4.0"
 }

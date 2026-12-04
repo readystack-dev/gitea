@@ -1,6 +1,6 @@
-# Build kit for `readystack/gitea:v28.4.0-CE-ubuntu24.04-r2`
+# Build kit for `readystack/gitea:v28.4.0-CE-ubuntu24.04-r3`
 
-This archive rebuilds the linux/amd64 image `readystack/gitea:v28.4.0-CE-ubuntu24.04-r2` from its own contents, with the network off, and checks the result against the image digest ReadyStack published, `sha256:7a84ff817ea922ab72b92fda6fe0b425895c976246bc09b405d6290e9a45a90b` (also in `TARGET_DIGEST.txt`). It holds everything the build needs, not the image itself.
+This archive rebuilds the linux/amd64 image `readystack/gitea:v28.4.0-CE-ubuntu24.04-r3` from its own contents, with the network off, and checks the result against the image digest ReadyStack published, `sha256:e0cbc5365ae90c2f916d0c0fe6effbf5f990f6812dbc721267b39aa39c31daf1` (also in `TARGET_DIGEST.txt`). It holds everything the build needs, not the image itself.
 
 Every release of this kit, its recipe and its defect issues are published at https://github.com/readystack-dev/gitea; the product page is https://readystack.dev/products/gitea.
 
@@ -9,8 +9,8 @@ Every release of this kit, its recipe and its defect issues are published at htt
 You need linux/amd64 Docker with `buildx` 0.30 or later, `jq` and `tar` (docs/REBUILD.md lists the rest, if any, and the hardware ReadyStack used).
 
 ```
-tar -xpzf ReadyStack-gitea-v28.4.0-CE-ubuntu24.04-r2.tar.gz    # -p keeps each file's mode
-cd v28.4.0-CE-ubuntu24.04-r2
+tar -xpzf ReadyStack-gitea-v28.4.0-CE-ubuntu24.04-r3.tar.gz    # -p keeps each file's mode
+cd v28.4.0-CE-ubuntu24.04-r3
 ./BUILD_OFFLINE.sh            # builds with the network off, from this archive alone
 ./VERIFY_OFFLINE.sh           # compares the rebuilt digest with the published one, then checks the image
 ```
@@ -25,8 +25,8 @@ ReadyStack signs this archive's `rebuild.json` with its release key once the fin
 
 ```
 curl -fsSLo ../cosign.pub https://readystack.dev/keys/cosign.pub
-curl -fsSLo ../ReadyStack-gitea-v28.4.0-CE-ubuntu24.04-r2.rebuild.json.sigstore https://readystack.dev/api/kit/gitea/v28.4.0-CE-ubuntu24.04-r2/files/ReadyStack-gitea-v28.4.0-CE-ubuntu24.04-r2.rebuild.json.sigstore
-python3 docs/rebuild-bundle/rebuild_bundle.py validate . --key ../cosign.pub --signature ../ReadyStack-gitea-v28.4.0-CE-ubuntu24.04-r2.rebuild.json.sigstore
+curl -fsSLo ../ReadyStack-gitea-v28.4.0-CE-ubuntu24.04-r3.rebuild.json.sigstore https://readystack.dev/api/kit/gitea/v28.4.0-CE-ubuntu24.04-r3/files/ReadyStack-gitea-v28.4.0-CE-ubuntu24.04-r3.rebuild.json.sigstore
+python3 docs/rebuild-bundle/rebuild_bundle.py validate . --key ../cosign.pub --signature ../ReadyStack-gitea-v28.4.0-CE-ubuntu24.04-r3.rebuild.json.sigstore
 ```
 
 `validate` needs Python 3 and cosign. Without building anything it checks the signature over `rebuild.json`, every file's checksum, the tree hash over every file's path, mode and content, each base image layout's digest and the builder archive. `verify`, with the same arguments, also rebuilds with the builder's network egress blocked and exits 0 only when the rebuilt digest is the published one (docs/REBUILD.md).

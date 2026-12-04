@@ -6,13 +6,13 @@
 
 # Gitea: ReadyStack build kit
 
-The offline build kit for the Docker image `readystack/gitea:v28.4.0-CE-ubuntu24.04-r2`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
+The offline build kit for the Docker image `readystack/gitea:v28.4.0-CE-ubuntu24.04-r3`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
 
-- Release: [v28.4.0-CE-ubuntu24.04-r2](https://github.com/readystack-dev/gitea/releases/tag/v28.4.0-CE-ubuntu24.04-r2)
-- Image: [`docker.io/readystack/gitea:v28.4.0-CE-ubuntu24.04-r2`](https://hub.docker.com/r/readystack/gitea/tags), manifest digest `sha256:7a84ff817ea922ab72b92fda6fe0b425895c976246bc09b405d6290e9a45a90b`
+- Release: [v28.4.0-CE-ubuntu24.04-r3](https://github.com/readystack-dev/gitea/releases/tag/v28.4.0-CE-ubuntu24.04-r3)
+- Image: [`docker.io/readystack/gitea:v28.4.0-CE-ubuntu24.04-r3`](https://hub.docker.com/r/readystack/gitea/tags), manifest digest `sha256:e0cbc5365ae90c2f916d0c0fe6effbf5f990f6812dbc721267b39aa39c31daf1`
 - Product page: https://readystack.dev/products/gitea
 - Source and build recipe: https://readystack.dev/products/gitea/recipe
-- Build trail: https://readystack.dev/products/gitea/trail/v28.4.0-CE-ubuntu24.04-r2
+- Build trail: https://readystack.dev/products/gitea/trail/v28.4.0-CE-ubuntu24.04-r3
 - Defects: this repository's Issues (defects recorded from 25 November 2026 on) and https://readystack.dev/defects.html?product=gitea
 
 ## The image
@@ -31,12 +31,12 @@ From the upstream project's own description: https://github.com/go-gitea/gitea, 
 
 ## This release
 
-- Docker Scout policy grade at release: **A** (94%), graded 2026-12-02 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
+- Docker Scout policy grade at release: **A** (94%), graded 2026-12-04 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
   - Docker Scout counts 122 packages with copyleft licences (GPL, LGPL, MPL), all of them operating-system packages (it counts only packages whose licence it can read; the SBOM lists every component).
 - Signed with ReadyStack's release key (fingerprint `04daa92344a52dbc`): https://readystack.dev/keys/cosign.pub.
 - Runs as a non-root user (`gitea`).
 - Attestations on the image: an SPDX SBOM and SLSA provenance v1.
-- Rebuilt from this kit with network egress blocked on 2026-12-02; the rebuilt image digest is the published one.
+- Rebuilt from this kit with network egress blocked on 2026-12-04; the rebuilt image digest is the published one.
 - Base: Ubuntu 24.04.
 
 The current grade, measured again every day, is on https://readystack.dev/products/gitea.
@@ -45,7 +45,7 @@ Gitea is distributed under its upstream licence (MIT); the kit contains upstream
 
 ## Download
 
-From the [v28.4.0-CE-ubuntu24.04-r2 release](https://github.com/readystack-dev/gitea/releases/tag/v28.4.0-CE-ubuntu24.04-r2): `ReadyStack-gitea-v28.4.0-CE-ubuntu24.04-r2.tar.gz` (519.3 MB), SHA-256 `eacf0460739d6f9699f77e792792f18a8d15a4c2ce09ac8191581f4f31539a5a`.
+From the [v28.4.0-CE-ubuntu24.04-r3 release](https://github.com/readystack-dev/gitea/releases/tag/v28.4.0-CE-ubuntu24.04-r3): `ReadyStack-gitea-v28.4.0-CE-ubuntu24.04-r3.tar.gz` (520.9 MB), SHA-256 `3abfe3a685fc3c9babdb3c088b2c8e6b09a2af20c8e514cb4a4b9524b7dd6bd0`.
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS
@@ -57,18 +57,18 @@ The rebuild statement is signed with the ReadyStack release key. Check the signa
 
 ```sh
 cosign verify-blob --key https://readystack.dev/keys/cosign.pub \
-  --bundle ReadyStack-gitea-v28.4.0-CE-ubuntu24.04-r2.rebuild.json.sigstore ReadyStack-gitea-v28.4.0-CE-ubuntu24.04-r2.rebuild.json
+  --bundle ReadyStack-gitea-v28.4.0-CE-ubuntu24.04-r3.rebuild.json.sigstore ReadyStack-gitea-v28.4.0-CE-ubuntu24.04-r3.rebuild.json
 ```
 
 Unpack with `-p` so file modes are kept, then follow the kit's own README.md and docs/REBUILD.md:
 
 ```sh
-tar -xpzf ReadyStack-gitea-v28.4.0-CE-ubuntu24.04-r2.tar.gz
-cd v28.4.0-CE-ubuntu24.04-r2
+tar -xpzf ReadyStack-gitea-v28.4.0-CE-ubuntu24.04-r3.tar.gz
+cd v28.4.0-CE-ubuntu24.04-r3
 less README.md docs/REBUILD.md
 ```
 
-The build trail (`ReadyStack-gitea-v28.4.0-CE-ubuntu24.04-r2.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
+The build trail (`ReadyStack-gitea-v28.4.0-CE-ubuntu24.04-r3.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
 
 ## This repository
 

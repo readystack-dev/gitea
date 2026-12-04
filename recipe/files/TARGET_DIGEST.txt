@@ -1,6 +1,6 @@
-image_manifest_digest=sha256:7a84ff817ea922ab72b92fda6fe0b425895c976246bc09b405d6290e9a45a90b
-config_digest=sha256:8002be6b35226b6593c6da7a937bea04636b425788c74a6cf73a123414b9308a
-tag=readystack/gitea:v28.4.0-CE-ubuntu24.04-r2
+image_manifest_digest=sha256:e0cbc5365ae90c2f916d0c0fe6effbf5f990f6812dbc721267b39aa39c31daf1
+config_digest=sha256:d751cbe3f3d06fad908832788952a577fe6bc2839b9e442c031d412ed659954a
+tag=readystack/gitea:v28.4.0-CE-ubuntu24.04-r3
 probe_port=3000
 probe_path=/api/healthz
 probe_timeout=180
