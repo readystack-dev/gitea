@@ -1,9 +1,9 @@
 {
   "bases": [
     {
-      "digest": "sha256:fb7cceb528b47141eccd9b60bf3cbd27d5ef5f8cf5b7d338bec866da495b50dc",
-      "layout": "bases/golang_1.27.4-bookworm_4fa7c968ba93.oci",
-      "ref": "golang:1.27.4-bookworm@sha256:4fa7c968ba93f1635670522dbb01a2c78150443e1385746924566079f36570ea"
+      "digest": "sha256:98a349c745bacbe5a9d82c4bdf1547eae9ce476a7e40a950b9b3fde86dc958f4",
+      "layout": "bases/golang_1.27.5-bookworm_d4287285014a.oci",
+      "ref": "golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f"
     },
     {
       "digest": "sha256:b7521181b30c566b297c6b60a0a59124213353c05552c67c76285ffef2866486",
@@ -21,8 +21,8 @@
     "context": ".",
     "dockerfile": "Dockerfile.offline.pinned",
     "mtime_policy": "clamp",
-    "source_date_epoch": 1796396743,
-    "tree_hash": "sha256:023d6d64563ce0680305780a35c3647f19d41d0a4139fabbd695c93d34447e74"
+    "source_date_epoch": 1796800967,
+    "tree_hash": "sha256:2373f916259b272082e92883678ee7ce5ceea6ff779669c9bc0cfbe965f0dbef"
   },
   "probe": {
     "http_path": "/api/healthz",
@@ -31,8 +31,8 @@
   },
   "schema": "readystack-rebuild-bundle/v0.1",
   "subject": {
-    "config_digest": "sha256:d751cbe3f3d06fad908832788952a577fe6bc2839b9e442c031d412ed659954a",
-    "image_manifest_digest": "sha256:e0cbc5365ae90c2f916d0c0fe6effbf5f990f6812dbc721267b39aa39c31daf1",
-    "name": "docker.io/readystack/gitea:v28.4.0-CE-ubuntu24.04-r3"
+    "config_digest": "sha256:6ad6d986eca2eaa86413c850d26fd4123f4dcbd58da6428f90cc0161fb98b2aa",
+    "image_manifest_digest": "sha256:bdecbd85cdbb5ed71b1f2576b839a73f86d0e4841a6bd8b96f1f4474cae57da9",
+    "name": "docker.io/readystack/gitea:v28.4.0-CE-ubuntu24.04-r4"
   }
 }

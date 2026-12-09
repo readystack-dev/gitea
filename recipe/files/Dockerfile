@@ -12,14 +12,14 @@
 #   - vendored/debs : apt CVE-upgrade closure + gitea runtime pkgs, dpkg offline
 # Two binaries: git-lfs (CGO off) + gitea (CGO on for sqlite, tags bindata+sqlite).
 # =====================================================================
-FROM golang:1.27.4-bookworm@sha256:4fa7c968ba93f1635670522dbb01a2c78150443e1385746924566079f36570ea AS lfs
+FROM golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f AS lfs
 WORKDIR /lfs
 COPY vendored/git-lfs-src/ .
 ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS="-buildvcs=false -mod=vendor" GOPROXY=off
 RUN go build -trimpath -ldflags="-s -w -X github.com/git-lfs/git-lfs/v3/config.Version=3.8.0" -o /git-lfs . && /git-lfs version && \
     test "$(go version -m /git-lfs | awk '$1=="dep" && $2=="github.com/klauspost/compress" {print $3}')" = v1.20.2
 
-FROM golang:1.27.4-bookworm@sha256:4fa7c968ba93f1635670522dbb01a2c78150443e1385746924566079f36570ea AS gitea
+FROM golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f AS gitea
 WORKDIR /src
 COPY vendored/gitea-src/ .
 ENV CGO_ENABLED=1 GOTOOLCHAIN=local GOFLAGS="-mod=vendor" GOPROXY=off
@@ -57,7 +57,7 @@ LABEL org.opencontainers.image.licenses="MIT"
 LABEL org.opencontainers.image.title="Gitea"
 LABEL org.opencontainers.image.description="Gitea provides a complete, self-contained Git service that eliminates complex infrastructure requirements. Users gain immediate access to web and SSH repositories without managing external databases or orchestration tools."
 LABEL org.opencontainers.image.source="https://github.com/readystack-dev/gitea"
-LABEL org.opencontainers.image.version="v28.4.0-CE-ubuntu24.04-r3"
+LABEL org.opencontainers.image.version="v28.4.0-CE-ubuntu24.04-r4"
 LABEL org.opencontainers.image.revision="0b5dfdeeeaadf6350314246c5936b53cce38170c"
 LABEL readystack.upstream.source="https://github.com/go-gitea/gitea.git"
 LABEL org.opencontainers.image.url="https://readystack.dev/products/gitea"
