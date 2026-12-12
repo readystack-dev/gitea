@@ -21,8 +21,8 @@
     "context": ".",
     "dockerfile": "Dockerfile.offline.pinned",
     "mtime_policy": "clamp",
-    "source_date_epoch": 1796800967,
-    "tree_hash": "sha256:2373f916259b272082e92883678ee7ce5ceea6ff779669c9bc0cfbe965f0dbef"
+    "source_date_epoch": 1797114103,
+    "tree_hash": "sha256:4176eac02b2248c970284918abb563299fa5c8177f86f9f200244df4a5c498b8"
   },
   "probe": {
     "http_path": "/api/healthz",
@@ -31,8 +31,8 @@
   },
   "schema": "readystack-rebuild-bundle/v0.1",
   "subject": {
-    "config_digest": "sha256:6ad6d986eca2eaa86413c850d26fd4123f4dcbd58da6428f90cc0161fb98b2aa",
-    "image_manifest_digest": "sha256:bdecbd85cdbb5ed71b1f2576b839a73f86d0e4841a6bd8b96f1f4474cae57da9",
-    "name": "docker.io/readystack/gitea:v28.4.0-CE-ubuntu24.04-r4"
+    "config_digest": "sha256:e55912be2d7563a0055836c22fdb7fe057afd7648f07a768373bdb5666670489",
+    "image_manifest_digest": "sha256:f782674d92f67d7424e0b1e5b6d7eea2dba93e36925d0d3079f3ce8dd1c3967e",
+    "name": "docker.io/readystack/gitea:v28.4.0-CE-ubuntu24.04-r5"
   }
 }
